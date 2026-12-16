@@ -1,0 +1,31 @@
+package cart;
+
+import product.Configuration;
+import product.Product;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class CartItem {
+    private final Product product;
+    private int quantity;
+
+    private final List<Configuration> selectedConfigurations = new ArrayList<>();
+
+    public CartItem(Product product, int quantity) {
+        this.product = product;
+        this.quantity = quantity;
+    }
+
+    public Product getProduct() {
+        return product;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public List<Configuration> getSelectedConfigurations() {
+        return selectedConfigurations;
+    }
+}
