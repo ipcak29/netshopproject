@@ -1,3 +1,5 @@
+import cart.Cart;
+import cart.CartItem;
 import product.*;
 
 import java.math.BigDecimal;
@@ -20,6 +22,7 @@ public class Main {
         product2.addConfiguration(configuration5);
 
         Product product3 = new Product(3, "Myszka", new BigDecimal("10"), 1, ProductType.ELECTRONICS);
+//// testing creating products and configurations
 
         ProductManager productManager = new ProductManager();
 
@@ -43,5 +46,19 @@ public class Main {
         System.out.println(foundUpdatedProduct.getName() + " "
                 + foundUpdatedProduct.getBasePrice() + " "
                 + foundUpdatedProduct.getQuantity());
+        //// testing productManager and methods
+
+        CartItem cartItem = new CartItem(product, 2);
+
+        System.out.println(cartItem.getProduct().getName());
+        System.out.println(cartItem.getQuantity());
+        System.out.println(cartItem.getSelectedConfigurations());
+
+        Cart cart = new Cart();
+        Cart cart2 = new Cart();
+
+        System.out.println(cart.getItems().add(cartItem));
+        System.out.println(cart.getItems().size());
+        System.out.println(cart2.getItems().size());
     }
 }
