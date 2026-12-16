@@ -60,5 +60,11 @@ public class Main {
         System.out.println(cart.getItems().add(cartItem));
         System.out.println(cart.getItems().size());
         System.out.println(cart2.getItems().size());
+        //// testing Cart and CartItem
+
+        cartItem.selectConfiguration(configuration);
+        cartItem.selectConfiguration(configuration2);
+        System.out.println(cartItem.getSelectedConfigurations());
+        System.out.println(cartItem.getSelectedConfigurations().size());
     }
 }

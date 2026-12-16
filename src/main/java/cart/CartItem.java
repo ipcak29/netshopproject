@@ -28,4 +28,10 @@ public class CartItem {
     public List<Configuration> getSelectedConfigurations() {
         return selectedConfigurations;
     }
+
+    public void selectConfiguration(Configuration configuration){
+        if (product.getAvailableConfigurations().contains(configuration)){
+           selectedConfigurations.add(configuration);
+        }
+    }
 }
