@@ -1,5 +1,7 @@
 package cart;
 
+import product.Configuration;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,15 +12,27 @@ public class Cart {
         return items;
     }
 
-    public void addItem(CartItem item){
+    public void addItem(CartItem item) {
         items.add(item);
     }
 
-    public void displayCart(){
-        for (CartItem item : items){
-            System.out.printf(" Produkt:%s%n Ilość:%d%n Cena bazowa:%s%n",item.getProduct().getName(),
+    public void displayCart() {
+        for (CartItem item : items) {
+            System.out.printf("Produkt: %s%nIlość: %d%nCena bazowa: %s%n",
+                    item.getProduct().getName(),
                     item.getQuantity(),
                     item.getProduct().getBasePrice());
+
+            displayConfigurations(item);
+        }
+    }
+
+    private void displayConfigurations(CartItem item) {
+        for (Configuration configuration : item.getSelectedConfigurations()) {
+            System.out.printf("%s: %s, Cena: %s zł%n",
+                    configuration.type(),
+                    configuration.name(),
+                    configuration.price());
         }
     }
 }
