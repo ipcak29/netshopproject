@@ -18,7 +18,7 @@ public class Cart {
 
     public void displayCart() {
         for (CartItem item : items) {
-            System.out.printf("Produkt: %s%nIlość: %d%nCena bazowa: %s%n",
+            System.out.printf("Produkt: %s%nIlość: %d%nCena bazowa: %s zł%n",
                     item.getProduct().getName(),
                     item.getQuantity(),
                     item.getProduct().getBasePrice());
