@@ -57,14 +57,16 @@ public class Main {
         Cart cart = new Cart();
         Cart cart2 = new Cart();
 
-        System.out.println(cart.getItems().add(cartItem));
+        cartItem.selectConfiguration(configuration);
+        cartItem.selectConfiguration(configuration2);
+        cart.addItem(cartItem);
         System.out.println(cart.getItems().size());
         System.out.println(cart2.getItems().size());
         //// testing Cart and CartItem
 
-        cartItem.selectConfiguration(configuration);
-        cartItem.selectConfiguration(configuration2);
         System.out.println(cartItem.getSelectedConfigurations());
         System.out.println(cartItem.getSelectedConfigurations().size());
+        cart.displayCart();
+
     }
 }

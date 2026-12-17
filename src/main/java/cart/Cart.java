@@ -9,4 +9,16 @@ public class Cart {
     public List<CartItem> getItems() {
         return items;
     }
+
+    public void addItem(CartItem item){
+        items.add(item);
+    }
+
+    public void displayCart(){
+        for (CartItem item : items){
+            System.out.printf(" Produkt:%s%n Ilość:%d%n Cena bazowa:%s%n",item.getProduct().getName(),
+                    item.getQuantity(),
+                    item.getProduct().getBasePrice());
+        }
+    }
 }
