@@ -3,6 +3,7 @@ package cart;
 import product.Configuration;
 import product.Product;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,5 +34,9 @@ public class CartItem {
         if (product.getAvailableConfigurations().contains(configuration)){
            selectedConfigurations.add(configuration);
         }
+    }
+
+    public BigDecimal calculateTotalPrice(){
+        BigDecimal totalPrice = new BigDecimal();
     }
 }
