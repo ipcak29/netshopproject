@@ -30,13 +30,18 @@ public class CartItem {
         return selectedConfigurations;
     }
 
-    public void selectConfiguration(Configuration configuration){
-        if (product.getAvailableConfigurations().contains(configuration)){
-           selectedConfigurations.add(configuration);
+    public void selectConfiguration(Configuration configuration) {
+        if (product.getAvailableConfigurations().contains(configuration)) {
+            selectedConfigurations.add(configuration);
         }
     }
 
-    public BigDecimal calculateTotalPrice(){
-        BigDecimal totalPrice = new BigDecimal();
+    public BigDecimal calculateTotalPrice() {
+        BigDecimal totalPrice = product.getBasePrice();
+
+        for (Configuration configuration : selectedConfigurations) {
+            totalPrice = totalPrice.add(configuration.price());
+        }
+        return totalPrice.multiply(BigDecimal.valueOf(quantity));
     }
 }
