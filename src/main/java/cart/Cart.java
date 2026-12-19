@@ -1,5 +1,9 @@
 package cart;
 
+import order.Order;
+import product.Configuration;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,5 +12,44 @@ public class Cart {
 
     public List<CartItem> getItems() {
         return items;
+    }
+
+    public void addItem(CartItem item) {
+        items.add(item);
+    }
+
+    public void displayCart() {
+        for (CartItem item : items) {
+            System.out.printf("Produkt: %s%nIlość: %d%nCena bazowa: %s zł%n",
+                    item.getProduct().getName(),
+                    item.getQuantity(),
+                    item.getProduct().getBasePrice());
+
+            displayConfigurations(item);
+        }
+    }
+
+    private void displayConfigurations(CartItem item) {
+        for (Configuration configuration : item.getSelectedConfigurations()) {
+            System.out.printf("%s: %s, Cena: %s zł%n",
+                    configuration.type(),
+                    configuration.name(),
+                    configuration.price());
+        }
+    }
+
+    public BigDecimal calculateCartTotal(){
+        BigDecimal total = BigDecimal.ZERO;
+
+        for (CartItem item : items){
+            total = total.add(item.calculateTotalPrice());
+        }
+        return total;
+    }
+
+    public Order placeOrder(){
+        Order order = new Order(items);
+        items.clear();
+        return order;
     }
 }
