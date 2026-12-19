@@ -2,7 +2,6 @@ package cart;
 
 import order.Order;
 import product.Configuration;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
