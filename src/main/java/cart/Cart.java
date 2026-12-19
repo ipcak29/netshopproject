@@ -2,6 +2,7 @@ package cart;
 
 import product.Configuration;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,5 +35,14 @@ public class Cart {
                     configuration.name(),
                     configuration.price());
         }
+    }
+
+    public BigDecimal calculateCartTotal(){
+        BigDecimal total = BigDecimal.ZERO;
+
+        for (CartItem item : items){
+            total = total.add(item.calculateTotalPrice());
+        }
+        return total;
     }
 }
