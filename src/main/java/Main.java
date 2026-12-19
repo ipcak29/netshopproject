@@ -1,5 +1,6 @@
 import cart.Cart;
 import cart.CartItem;
+import order.Order;
 import product.*;
 
 import java.math.BigDecimal;
@@ -54,5 +55,11 @@ public class Main {
 
         System.out.println("Wartość koszyka: " + cart.calculateCartTotal() + " zł");
         System.out.println("Wartość drugiego koszyka: " + cart2.calculateCartTotal() + " zł");
+
+        //skladanie zamowienia
+        Order order = cart.placeOrder();
+        System.out.println("Liczba pozycji w zamówieniu: " + order.getItems().size());
+        System.out.println("Liczba pozycji w koszyku: " + cart.getItems().size());
+        System.out.println("Wartość koszyka po zamówieniu: " + cart.calculateCartTotal());
     }
 }

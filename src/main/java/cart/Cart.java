@@ -1,5 +1,6 @@
 package cart;
 
+import order.Order;
 import product.Configuration;
 
 import java.math.BigDecimal;
@@ -44,5 +45,11 @@ public class Cart {
             total = total.add(item.calculateTotalPrice());
         }
         return total;
+    }
+
+    public Order placeOrder(){
+        Order order = new Order(items);
+        items.clear();
+        return order;
     }
 }
