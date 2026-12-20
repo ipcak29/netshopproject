@@ -8,7 +8,7 @@ public class Product {
     private final long id;
     private final String name;
     private final BigDecimal basePrice;
-    private final int quantity;
+    private int quantity;
     private final ProductType productType;
     private final List<Configuration> availableConfigurations = new ArrayList<>();
 
@@ -48,5 +48,9 @@ public class Product {
         if (productType.isConfigurationAllowed(configuration.type())){
             availableConfigurations.add(configuration);
         }
+    }
+
+    public void decreaseQuantity(int amount){
+        quantity -= amount;
     }
 }
