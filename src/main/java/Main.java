@@ -1,6 +1,7 @@
 import cart.Cart;
 import cart.CartItem;
 import order.Customer;
+import order.InvoiceGenerator;
 import order.Order;
 import order.OrderProcessor;
 import product.*;
@@ -31,8 +32,6 @@ public class Main {
         //Myszka
         Product mouse = new Product(3, "Myszka", new BigDecimal("150"), 20, ProductType.ELECTRONICS);
 
-//// testing creating products and configurations
-
         //Task2
         ProductManager productManager = new ProductManager();
 
@@ -58,7 +57,7 @@ public class Main {
         System.out.println("Wartość koszyka: " + cart.calculateCartTotal() + " zł");
         System.out.println("Wartość drugiego koszyka: " + cart2.calculateCartTotal() + " zł");
 
-        //skladanie zamowienia
+        //task5
         Customer customer = new Customer("Jan", "Kowalski", "jan@example.com", "Warszawa, ul. Testowa 10");
         Order order = cart.placeOrder(customer);
         System.out.printf("Liczba pozycji w zamówieniu: %s%nLiczba pozycji w koszyku: %s%nWartość koszyka po zamówieniu: %s%n",
@@ -75,7 +74,8 @@ public class Main {
                 order.getTotalAmount());
 
         //task6
-        OrderProcessor orderProcessor = new OrderProcessor(productManager);
+        InvoiceGenerator invoiceGenerator = new InvoiceGenerator();
+        OrderProcessor orderProcessor = new OrderProcessor(productManager, invoiceGenerator);
 
         displayStock("Stan magazynowy przed zamówieniem:", productManager);
 
@@ -96,6 +96,7 @@ public class Main {
         orderProcessor.processOrder(order2);
 
         displayStock("Stan magazynowy po zamówieniu:", productManager);
+
     }
 
     private static void displayStock(String message, ProductManager productManager) {
