@@ -1,5 +1,6 @@
 import cart.Cart;
 import cart.CartItem;
+import order.Customer;
 import order.Order;
 import product.*;
 
@@ -57,9 +58,19 @@ public class Main {
         System.out.println("Wartość drugiego koszyka: " + cart2.calculateCartTotal() + " zł");
 
         //skladanie zamowienia
-        Order order = cart.placeOrder();
-        System.out.println("Liczba pozycji w zamówieniu: " + order.getItems().size());
-        System.out.println("Liczba pozycji w koszyku: " + cart.getItems().size());
-        System.out.println("Wartość koszyka po zamówieniu: " + cart.calculateCartTotal());
+        Customer customer = new Customer("Jan", "Kowalski", "jan@example.com", "Warszawa, ul. Testowa 10");
+        Order order = cart.placeOrder(customer);
+        System.out.printf("Liczba pozycji w zamówieniu: %s%nLiczba pozycji w koszyku: %s%nWartość koszyka po zamówieniu: %s%n",
+                order.getItems().size(),
+                cart.getItems().size(),
+                cart.calculateCartTotal());
+
+        System.out.printf("DANE ZAMÓWIENIA%n Klient: %s %s%n Email: %s%n Adres: %s%n " +
+                        "Liczba pozycji: %d%n Wartość zamówienia: %s zł%n",
+                order.getCustomer().firstName(),order.getCustomer().lastName(),
+                order.getCustomer().email(),
+                order.getCustomer().address(),
+                order.getItems().size(),
+                order.getTotalAmount());
     }
 }
