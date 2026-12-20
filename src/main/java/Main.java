@@ -1,7 +1,9 @@
 import cart.Cart;
 import cart.CartItem;
 import order.Customer;
+import order.InvoiceGenerator;
 import order.Order;
+import order.OrderProcessor;
 import product.*;
 
 import java.math.BigDecimal;
@@ -30,8 +32,6 @@ public class Main {
         //Myszka
         Product mouse = new Product(3, "Myszka", new BigDecimal("150"), 20, ProductType.ELECTRONICS);
 
-//// testing creating products and configurations
-
         //Task2
         ProductManager productManager = new ProductManager();
 
@@ -57,7 +57,7 @@ public class Main {
         System.out.println("Wartość koszyka: " + cart.calculateCartTotal() + " zł");
         System.out.println("Wartość drugiego koszyka: " + cart2.calculateCartTotal() + " zł");
 
-        //skladanie zamowienia
+        //task5
         Customer customer = new Customer("Jan", "Kowalski", "jan@example.com", "Warszawa, ul. Testowa 10");
         Order order = cart.placeOrder(customer);
         System.out.printf("Liczba pozycji w zamówieniu: %s%nLiczba pozycji w koszyku: %s%nWartość koszyka po zamówieniu: %s%n",
@@ -67,10 +67,42 @@ public class Main {
 
         System.out.printf("DANE ZAMÓWIENIA%n Klient: %s %s%n Email: %s%n Adres: %s%n " +
                         "Liczba pozycji: %d%n Wartość zamówienia: %s zł%n",
-                order.getCustomer().firstName(),order.getCustomer().lastName(),
+                order.getCustomer().firstName(), order.getCustomer().lastName(),
                 order.getCustomer().email(),
                 order.getCustomer().address(),
                 order.getItems().size(),
                 order.getTotalAmount());
+
+        //task6
+        InvoiceGenerator invoiceGenerator = new InvoiceGenerator();
+        OrderProcessor orderProcessor = new OrderProcessor(productManager, invoiceGenerator);
+
+        displayStock("Stan magazynowy przed zamówieniem:", productManager);
+
+        orderProcessor.processOrder(order);
+
+        displayStock("Stan magazynowy po zamówieniu:", productManager);
+
+        CartItem gamingComputerItem = new CartItem(computer, 2);
+        CartItem gamingMouseItem = new CartItem(mouse, 30);
+
+        cart2.addItem(gamingComputerItem);
+        cart2.addItem(gamingMouseItem);
+
+        Order order2 = cart2.placeOrder(customer);
+
+        displayStock("Stan magazynowy przed zamówieniem:", productManager);
+
+        orderProcessor.processOrder(order2);
+
+        displayStock("Stan magazynowy po zamówieniu:", productManager);
+
+    }
+
+    private static void displayStock(String message, ProductManager productManager) {
+        System.out.println(message);
+        System.out.printf("Komputer: %d%nMyszka: %d%n",
+                productManager.getProductById(1).getQuantity(),
+                productManager.getProductById(3).getQuantity());
     }
 }
