@@ -9,9 +9,11 @@ import java.util.Map;
 
 public class OrderProcessor {
     private final ProductManager productManager;
+    private final InvoiceGenerator invoiceGenerator;
 
-    public OrderProcessor(ProductManager productManager) {
+    public OrderProcessor(ProductManager productManager, InvoiceGenerator invoiceGenerator) {
         this.productManager = productManager;
+        this.invoiceGenerator = invoiceGenerator;
     }
 
     private boolean isProductAvailable(long productId, int requestedQuantity) {
@@ -41,5 +43,8 @@ public class OrderProcessor {
         }
 
         updateStock(requestedQuantities);
+
+        String invoice = invoiceGenerator.generateInvoice(order);
+        System.out.println(invoice);
     }
 }
