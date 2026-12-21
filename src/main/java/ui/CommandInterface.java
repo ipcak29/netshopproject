@@ -2,6 +2,8 @@ package ui;
 
 import cart.Cart;
 import cart.CartItem;
+import order.Customer;
+import order.Order;
 import order.OrderProcessor;
 import product.Product;
 import product.ProductManager;
@@ -30,7 +32,7 @@ public class CommandInterface {
                 case 1 -> displayProducts();
                 case 2 -> addToCart();
                 case 3 -> cart.displayCart();
-                case 4 -> System.out.println("Składanie zamówienia");
+                case 4 -> placeOrder();
                 case 0 -> {
                     return;
                 }
@@ -101,5 +103,31 @@ public class CommandInterface {
         cart.addItem(cartItem);
 
         System.out.println("Dodano do koszyka");
+    }
+
+    private Customer readCustomerData(){
+        scanner.nextLine();
+
+        System.out.print("Podaj imię: ");
+        String firstName = scanner.nextLine();
+        System.out.print("Podaj nazwisko: ");
+        String lastName = scanner.nextLine();
+        System.out.print("Podaj email: ");
+        String email = scanner.nextLine();
+        System.out.print("Podaj adres: ");
+        String address = scanner.nextLine();
+
+        return new Customer(firstName, lastName, email, address);
+    }
+
+    private void placeOrder(){
+        if(cart.getItems().isEmpty()){
+            System.out.println("Koszyk jest pusty!");
+            return;
+        }
+
+        Customer customer = readCustomerData();
+        Order order = cart.placeOrder(customer);
+        orderProcessor.processOrder(order);
     }
 }
