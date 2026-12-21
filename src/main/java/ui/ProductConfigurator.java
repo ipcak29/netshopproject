@@ -55,7 +55,11 @@ public class ProductConfigurator {
             Configuration selectedConfiguration = availableConfigurations.get(choice - 1);
             cartItem.selectConfiguration(selectedConfiguration);
 
+            if (cartItem.selectConfiguration(selectedConfiguration)){
             System.out.println("Wybrano: " + selectedConfiguration.name());
+            }else {
+                System.out.println("Nie można dodać tej konfiguracji");
+            }
         }
     }
 }

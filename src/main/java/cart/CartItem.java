@@ -3,6 +3,7 @@ package cart;
 import product.Configuration;
 import product.ConfigurationType;
 import product.Product;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,20 +31,22 @@ public class CartItem {
         return selectedConfigurations;
     }
 
-    public void selectConfiguration(Configuration configuration) {
-        if (selectedConfigurations.contains(configuration)){
-            return;
+    public boolean selectConfiguration(Configuration configuration) {
+        if (selectedConfigurations.contains(configuration)) {
+            return false;
         }
 
-        for (Configuration selected : selectedConfigurations){
-            if(selected.type() == configuration.type() && configuration.type() != ConfigurationType.ACCESSORY){
-                return;
+        for (Configuration selected : selectedConfigurations) {
+            if (selected.type() == configuration.type() && configuration.type() != ConfigurationType.ACCESSORY) {
+                return false;
             }
         }
 
         if (product.getAvailableConfigurations().contains(configuration)) {
             selectedConfigurations.add(configuration);
+            return true;
         }
+        return false;
     }
 
     public BigDecimal calculateTotalPrice() {
