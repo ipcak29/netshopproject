@@ -1,6 +1,7 @@
 package cart;
 
 import product.Configuration;
+import product.ConfigurationType;
 import product.Product;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -30,6 +31,16 @@ public class CartItem {
     }
 
     public void selectConfiguration(Configuration configuration) {
+        if (selectedConfigurations.contains(configuration)){
+            return;
+        }
+
+        for (Configuration selected : selectedConfigurations){
+            if(selected.type() == configuration.type() && configuration.type() != ConfigurationType.ACCESSORY){
+                return;
+            }
+        }
+
         if (product.getAvailableConfigurations().contains(configuration)) {
             selectedConfigurations.add(configuration);
         }
