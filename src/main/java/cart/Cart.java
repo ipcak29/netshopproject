@@ -19,6 +19,11 @@ public class Cart {
     }
 
     public void displayCart() {
+        if(items.isEmpty()){
+            System.out.println("Koszyk jest pusty!");
+            return;
+        }
+
         for (CartItem item : items) {
             System.out.printf("Produkt: %s%nIlość: %d%nCena bazowa: %s zł%n",
                     item.getProduct().getName(),
@@ -27,6 +32,8 @@ public class Cart {
 
             displayConfigurations(item);
         }
+
+        System.out.println("Wartość koszyka: " + calculateCartTotal() + " zł");
     }
 
     private void displayConfigurations(CartItem item) {
