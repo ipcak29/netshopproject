@@ -3,11 +3,9 @@ package ui;
 import cart.Cart;
 import cart.CartItem;
 import order.OrderProcessor;
-import product.Configuration;
 import product.Product;
 import product.ProductManager;
 import java.util.Collection;
-import java.util.List;
 import java.util.Scanner;
 
 public class CommandInterface {
@@ -15,10 +13,12 @@ public class CommandInterface {
     private final OrderProcessor orderProcessor;
     private final Cart cart = new Cart();
     private final Scanner scanner = new Scanner(System.in);
+    private final ProductConfigurator productConfigurator;
 
     public CommandInterface(OrderProcessor orderProcessor, ProductManager productManager) {
         this.orderProcessor = orderProcessor;
         this.productManager = productManager;
+        this.productConfigurator = new ProductConfigurator(scanner);
     }
 
     public void start(){
@@ -28,7 +28,7 @@ public class CommandInterface {
 
             switch (choice){
                 case 1 -> displayProducts();
-                case 2 -> System.out.println("Dodawanie do koszyka");
+                case 2 -> addToCart();
                 case 3 -> cart.displayCart();
                 case 4 -> System.out.println("Składanie zamówienia");
                 case 0 -> {
@@ -63,9 +63,7 @@ public class CommandInterface {
         }
     }
 
-    private void addToCart(){
-        displayProducts();
-
+    private Product chooseProduct() {
         System.out.println("Podaj id produktu");
         long productId = scanner.nextLong();
 
@@ -73,67 +71,35 @@ public class CommandInterface {
 
         if (product == null){
             System.out.println("Produkt o danym ID nie istnieje");
-            return;
+            return null;
         }
+        return product;
+    }
 
+    private Integer chooseQuantity(Product product) {
         System.out.println("Podaj ilość sztuk");
         int quantity = scanner.nextInt();
 
         if (quantity <= 0 || quantity > product.getQuantity()){
             System.out.println("Błędna ilość lub niewystarczający stan magazynowy");
-            return;
+            return null;
         }
+        return quantity;
+    }
+
+    private void addToCart(){
+        displayProducts();
+
+        Product product = chooseProduct();
+        if (product == null) return;
+
+        Integer quantity = chooseQuantity(product);
+        if (quantity == null) return;
 
         CartItem cartItem = new CartItem(product, quantity);
-        configureProduct(cartItem);
+        productConfigurator.configureProduct(cartItem);
         cart.addItem(cartItem);
 
         System.out.println("Dodano do koszyka");
-    }
-
-    private void configureProduct(CartItem cartItem){
-        List<Configuration> availableConfigurations = cartItem.getProduct().getAvailableConfigurations();
-
-        if (availableConfigurations.isEmpty()){
-            return;
-        }
-
-        displayAvailableConfigurations(availableConfigurations);
-
-        selectConfiguration(cartItem, availableConfigurations);
-    }
-
-    private static void displayAvailableConfigurations(List<Configuration> availableConfigurations) {
-        System.out.println("Dostepne konfiguracje: ");
-        for (int i = 0; i < availableConfigurations.size(); i++) {
-            Configuration configuration = availableConfigurations.get(i);
-
-            System.out.printf("%d. %s - %s - %s zł%n",
-                    i + 1,
-                    configuration.type(),
-                    configuration.name(),
-                    configuration.price()
-            );
-        }
-        System.out.println("0. Zakończ konfigurację");
-    }
-
-    private void selectConfiguration(CartItem cartItem, List<Configuration> availableConfigurations) {
-        while(true){
-            System.out.println("Wybierz konfigurację: ");
-            int choice = scanner.nextInt();
-
-            if(choice == 0){
-                break;
-            } else if (choice < 1 || choice > availableConfigurations.size()) {
-                System.out.println("Nie ma takiej konfiguracji");
-                continue;
-            }
-
-            Configuration selectedConfiguration = availableConfigurations.get(choice - 1);
-            cartItem.selectConfiguration(selectedConfiguration);
-
-            System.out.println("Wybrano: " + selectedConfiguration.name());
-        }
     }
 }
