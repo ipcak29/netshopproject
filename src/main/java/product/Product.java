@@ -1,5 +1,7 @@
 package product;
 
+import exception.InsufficientStockException;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -51,6 +53,14 @@ public class Product {
     }
 
     public void decreaseQuantity(int amount){
+        if (amount <= 0){
+            throw new IllegalArgumentException("Liczba sztuk musi być większa od zera!");
+        }
+
+        if (amount > quantity){
+            throw new InsufficientStockException("Niewystarczająca ilość w magazynie: " + name);
+        }
+
         quantity -= amount;
     }
 }
