@@ -59,4 +59,15 @@ public class Cart {
         items.clear();
         return order;
     }
+
+    public int getProductQuantity(long productId){
+        int quantity = 0;
+
+        for (CartItem item : items){
+            if (item.getProduct().getId() == productId){
+                quantity += item.getQuantity();
+            }
+        }
+        return quantity;
+    }
 }

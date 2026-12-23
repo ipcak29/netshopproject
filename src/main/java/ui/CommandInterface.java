@@ -2,6 +2,7 @@ package ui;
 
 import cart.Cart;
 import cart.CartItem;
+import exception.InsufficientStockException;
 import exception.ProductNotFoundException;
 import order.Customer;
 import order.Order;
@@ -84,7 +85,9 @@ public class CommandInterface {
         System.out.println("Podaj ilość sztuk");
         int quantity = scanner.nextInt();
 
-        if (quantity <= 0 || quantity > product.getQuantity()) {
+        int quantityInCart = cart.getProductQuantity(product.getId());
+
+        if (quantity <= 0 || quantity + quantityInCart > product.getQuantity()) {
             System.out.println("Błędna ilość lub niewystarczający stan magazynowy");
             return null;
         }
@@ -127,9 +130,13 @@ public class CommandInterface {
             System.out.println("Koszyk jest pusty!");
             return;
         }
+        try {
+            Customer customer = readCustomerData();
+            Order order = cart.placeOrder(customer);
+            orderProcessor.processOrder(order);
 
-        Customer customer = readCustomerData();
-        Order order = cart.placeOrder(customer);
-        orderProcessor.processOrder(order);
+        } catch (InsufficientStockException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

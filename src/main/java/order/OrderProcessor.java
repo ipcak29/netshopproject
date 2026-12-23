@@ -38,7 +38,8 @@ public class OrderProcessor {
             requestedQuantities.put(productId, item.getQuantity() + currentQuantity);
 
             if (!isProductAvailable(productId, requestedQuantities.get(productId))) {
-               throw new InsufficientStockException("Niewystarczająca ilość produktu w magazynie: " + item.getProduct().getName());
+               throw new InsufficientStockException("Niewystarczająca ilość produktu w magazynie: "
+                       + item.getProduct().getName());
             }
         }
 
