@@ -54,9 +54,12 @@ public class Cart {
         return total;
     }
 
+    public void clearCart(){
+        items.clear();
+    }
+
     public Order placeOrder(Customer customer){
         Order order = new Order(items, customer, calculateCartTotal());
-        items.clear();
         return order;
     }
 

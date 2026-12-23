@@ -134,6 +134,7 @@ public class CommandInterface {
             Customer customer = readCustomerData();
             Order order = cart.placeOrder(customer);
             orderProcessor.processOrder(order);
+            cart.clearCart();
 
         } catch (InsufficientStockException e) {
             System.out.println(e.getMessage());
