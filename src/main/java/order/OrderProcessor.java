@@ -1,6 +1,7 @@
 package order;
 
 import cart.CartItem;
+import exception.InsufficientStockException;
 import product.Product;
 import product.ProductManager;
 
@@ -37,8 +38,7 @@ public class OrderProcessor {
             requestedQuantities.put(productId, item.getQuantity() + currentQuantity);
 
             if (!isProductAvailable(productId, requestedQuantities.get(productId))) {
-                System.out.println("Produkt jest niedostępny: " + item.getProduct().getName());
-                return;
+               throw new InsufficientStockException("Niewystarczająca ilość produktu w magazynie: " + item.getProduct().getName());
             }
         }
 
