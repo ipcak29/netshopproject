@@ -2,12 +2,17 @@ package ui;
 
 import cart.Cart;
 import cart.CartItem;
+import exception.EmptyCartException;
+import exception.InsufficientStockException;
+import exception.ProductNotFoundException;
 import order.Customer;
 import order.Order;
 import order.OrderProcessor;
 import product.Product;
 import product.ProductManager;
+
 import java.util.Collection;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class CommandInterface {
@@ -23,20 +28,25 @@ public class CommandInterface {
         this.productConfigurator = new ProductConfigurator(scanner);
     }
 
-    public void start(){
-        while(true){
+    public void start() {
+        while (true) {
             displayMenu();
-            int choice = scanner.nextInt();
+            try {
+                int choice = scanner.nextInt();
 
-            switch (choice){
-                case 1 -> displayProducts();
-                case 2 -> addToCart();
-                case 3 -> cart.displayCart();
-                case 4 -> placeOrder();
-                case 0 -> {
-                    return;
+                switch (choice) {
+                    case 1 -> displayProducts();
+                    case 2 -> addToCart();
+                    case 3 -> cart.displayCart();
+                    case 4 -> placeOrder();
+                    case 0 -> {
+                        return;
+                    }
+                    default -> System.out.println("Nieprawidłowa opcja");
                 }
-                default -> System.out.println("Nieprawidłowa opcja");
+            } catch (InputMismatchException e) {
+                System.out.println("Podaj poprawną liczbę!");
+                scanner.nextLine();
             }
         }
     }
@@ -56,10 +66,10 @@ public class CommandInterface {
     }
 
 
-    private void displayProducts(){
+    private void displayProducts() {
         Collection<Product> allProducts = productManager.getAllProducts();
 
-        for (Product product : allProducts){
+        for (Product product : allProducts) {
             System.out.printf("ID: %d | %s | Cena: %s zł | Dostępność: %d szt.%n",
                     product.getId(), product.getName(), product.getBasePrice(), product.getQuantity());
         }
@@ -69,27 +79,29 @@ public class CommandInterface {
         System.out.println("Podaj id produktu");
         long productId = scanner.nextLong();
 
-        Product product = productManager.getProductById(productId);
+        try {
+            return productManager.getProductById(productId);
 
-        if (product == null){
-            System.out.println("Produkt o danym ID nie istnieje");
+        } catch (ProductNotFoundException e) {
+            System.out.println(e.getMessage());
             return null;
         }
-        return product;
     }
 
     private Integer chooseQuantity(Product product) {
         System.out.println("Podaj ilość sztuk");
         int quantity = scanner.nextInt();
 
-        if (quantity <= 0 || quantity > product.getQuantity()){
+        int quantityInCart = cart.getProductQuantity(product.getId());
+
+        if (quantity <= 0 || quantity + quantityInCart > product.getQuantity()) {
             System.out.println("Błędna ilość lub niewystarczający stan magazynowy");
             return null;
         }
         return quantity;
     }
 
-    private void addToCart(){
+    private void addToCart() {
         displayProducts();
 
         Product product = chooseProduct();
@@ -105,7 +117,7 @@ public class CommandInterface {
         System.out.println("Dodano do koszyka");
     }
 
-    private Customer readCustomerData(){
+    private Customer readCustomerData() {
         scanner.nextLine();
 
         System.out.print("Podaj imię: ");
@@ -120,14 +132,19 @@ public class CommandInterface {
         return new Customer(firstName, lastName, email, address);
     }
 
-    private void placeOrder(){
-        if(cart.getItems().isEmpty()){
+    private void placeOrder() {
+        if (cart.getItems().isEmpty()) {
             System.out.println("Koszyk jest pusty!");
             return;
         }
+        try {
+            Customer customer = readCustomerData();
+            Order order = cart.placeOrder(customer);
+            orderProcessor.processOrder(order);
+            cart.clearCart();
 
-        Customer customer = readCustomerData();
-        Order order = cart.placeOrder(customer);
-        orderProcessor.processOrder(order);
+        } catch (InsufficientStockException | EmptyCartException| ProductNotFoundException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

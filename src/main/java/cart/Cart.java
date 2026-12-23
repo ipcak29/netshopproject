@@ -1,5 +1,6 @@
 package cart;
 
+import exception.EmptyCartException;
 import order.Customer;
 import order.Order;
 import product.Configuration;
@@ -54,9 +55,25 @@ public class Cart {
         return total;
     }
 
-    public Order placeOrder(Customer customer){
-        Order order = new Order(items, customer, calculateCartTotal());
+    public void clearCart(){
         items.clear();
-        return order;
+    }
+
+    public Order placeOrder(Customer customer){
+        if (items.isEmpty()){
+            throw new EmptyCartException("Koszyk w zamówieniu nie może być pusty!");
+        }
+        return new Order(items, customer, calculateCartTotal());
+    }
+
+    public int getProductQuantity(long productId){
+        int quantity = 0;
+
+        for (CartItem item : items){
+            if (item.getProduct().getId() == productId){
+                quantity += item.getQuantity();
+            }
+        }
+        return quantity;
     }
 }
