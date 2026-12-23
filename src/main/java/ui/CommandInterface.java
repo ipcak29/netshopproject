@@ -2,6 +2,7 @@ package ui;
 
 import cart.Cart;
 import cart.CartItem;
+import exception.EmptyCartException;
 import exception.InsufficientStockException;
 import exception.ProductNotFoundException;
 import order.Customer;
@@ -142,7 +143,7 @@ public class CommandInterface {
             orderProcessor.processOrder(order);
             cart.clearCart();
 
-        } catch (InsufficientStockException e) {
+        } catch (InsufficientStockException | EmptyCartException| ProductNotFoundException e) {
             System.out.println(e.getMessage());
         }
     }
