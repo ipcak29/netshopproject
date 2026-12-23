@@ -19,7 +19,7 @@ public class OrderProcessor {
 
     private boolean isProductAvailable(long productId, int requestedQuantity) {
         Product product = productManager.getProductById(productId);
-        return product != null && product.getQuantity() >= requestedQuantity;
+        return product.getQuantity() >= requestedQuantity;
     }
 
     private void updateStock(Map<Long, Integer> requestedQuantities) {
