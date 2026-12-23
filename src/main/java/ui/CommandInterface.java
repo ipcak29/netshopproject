@@ -11,6 +11,7 @@ import product.Product;
 import product.ProductManager;
 
 import java.util.Collection;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class CommandInterface {
@@ -29,17 +30,22 @@ public class CommandInterface {
     public void start() {
         while (true) {
             displayMenu();
-            int choice = scanner.nextInt();
+            try {
+                int choice = scanner.nextInt();
 
-            switch (choice) {
-                case 1 -> displayProducts();
-                case 2 -> addToCart();
-                case 3 -> cart.displayCart();
-                case 4 -> placeOrder();
-                case 0 -> {
-                    return;
+                switch (choice) {
+                    case 1 -> displayProducts();
+                    case 2 -> addToCart();
+                    case 3 -> cart.displayCart();
+                    case 4 -> placeOrder();
+                    case 0 -> {
+                        return;
+                    }
+                    default -> System.out.println("Nieprawidłowa opcja");
                 }
-                default -> System.out.println("Nieprawidłowa opcja");
+            } catch (InputMismatchException e) {
+                System.out.println("Podaj poprawną liczbę!");
+                scanner.nextLine();
             }
         }
     }
