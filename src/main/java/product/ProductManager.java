@@ -1,5 +1,7 @@
 package product;
 
+import exception.ProductNotFoundException;
+
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,7 +22,13 @@ public class ProductManager {
     }
 
     public Product getProductById(long id){
-        return products.get(id);
+        Product product = products.get(id);
+
+        if (product == null){
+            throw new ProductNotFoundException("Nie ma takiego ID" + id);
+        }
+
+        return product;
     }
 
     public Collection<Product> getAllProducts(){
