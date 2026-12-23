@@ -1,5 +1,6 @@
 package cart;
 
+import exception.EmptyCartException;
 import order.Customer;
 import order.Order;
 import product.Configuration;
@@ -59,8 +60,10 @@ public class Cart {
     }
 
     public Order placeOrder(Customer customer){
-        Order order = new Order(items, customer, calculateCartTotal());
-        return order;
+        if (items.isEmpty()){
+            throw new EmptyCartException("Koszyk w zamówieniu nie może być pusty!");
+        }
+        return new Order(items, customer, calculateCartTotal());
     }
 
     public int getProductQuantity(long productId){
