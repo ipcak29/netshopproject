@@ -25,7 +25,7 @@ public class ProductManager {
         Product product = products.get(id);
 
         if (product == null){
-            throw new ProductNotFoundException("Nie ma takiego ID" + id);
+            throw new ProductNotFoundException("Nie ma takiego ID: " + id);
         }
 
         return product;
