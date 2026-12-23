@@ -2,13 +2,16 @@ package order;
 
 import cart.CartItem;
 import product.Configuration;
+import java.time.format.DateTimeFormatter;
 
 public class InvoiceGenerator {
     public String generateInvoice(Order order){
         Customer customer = order.getCustomer();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss");
 
         StringBuilder invoice = new StringBuilder();
         invoice.append("FAKTURA\n");
+        invoice.append("Data zamówienia: ").append(order.getOrderDate().format(formatter)).append("\n");
         invoice.append("Imię: ").append(customer.firstName()).append("\n");
         invoice.append("Nazwisko: ").append(customer.lastName()).append("\n");
         invoice.append("Email: ").append(customer.email()).append("\n");
