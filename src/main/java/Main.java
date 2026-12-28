@@ -1,6 +1,7 @@
 
 import order.InvoiceGenerator;
 import order.OrderProcessor;
+import order.OrderRepository;
 import product.*;
 import ui.CommandInterface;
 
@@ -39,10 +40,13 @@ public class Main {
 
         //Obsługa zamówień
         InvoiceGenerator invoiceGenerator = new InvoiceGenerator();
-        OrderProcessor orderProcessor = new OrderProcessor(productManager, invoiceGenerator);
+        OrderRepository orderRepository = new OrderRepository();
+        OrderProcessor orderProcessor = new OrderProcessor(productManager, invoiceGenerator, orderRepository);
 
         //Uruchomienie sklepu
         CommandInterface commandInterface = new CommandInterface(orderProcessor, productManager);
         commandInterface.start();
+
+        System.out.println("Liczba zapisanych zamówień: " + orderRepository.getAllOrder().size());
     }
 }

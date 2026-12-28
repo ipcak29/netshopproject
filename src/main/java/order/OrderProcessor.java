@@ -11,10 +11,12 @@ import java.util.Map;
 public class OrderProcessor {
     private final ProductManager productManager;
     private final InvoiceGenerator invoiceGenerator;
+    private final OrderRepository orderRepository;
 
-    public OrderProcessor(ProductManager productManager, InvoiceGenerator invoiceGenerator) {
+    public OrderProcessor(ProductManager productManager, InvoiceGenerator invoiceGenerator, OrderRepository orderRepository) {
         this.productManager = productManager;
         this.invoiceGenerator = invoiceGenerator;
+        this.orderRepository = orderRepository;
     }
 
     private boolean isProductAvailable(long productId, int requestedQuantity) {
@@ -44,6 +46,8 @@ public class OrderProcessor {
         }
 
         updateStock(requestedQuantities);
+
+        orderRepository.saveOrder(order);
 
         String invoice = invoiceGenerator.generateInvoice(order);
         System.out.println(invoice);
