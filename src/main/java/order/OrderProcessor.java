@@ -19,18 +19,6 @@ public class OrderProcessor {
         this.orderRepository = orderRepository;
     }
 
-    private boolean isProductAvailable(long productId, int requestedQuantity) {
-        Product product = productManager.getProductById(productId);
-        return product.getQuantity() >= requestedQuantity;
-    }
-
-    private void updateStock(Map<Long, Integer> requestedQuantities) {
-        for (Map.Entry<Long, Integer> entry : requestedQuantities.entrySet()){
-            Product product = productManager.getProductById(entry.getKey());
-            product.decreaseQuantity(entry.getValue());
-        }
-    }
-
     public void processOrder(Order order) {
         Map<Long, Integer> requestedQuantities = new HashMap<>();
 
@@ -51,5 +39,17 @@ public class OrderProcessor {
 
         String invoice = invoiceGenerator.generateInvoice(order);
         System.out.println(invoice);
+    }
+
+    private boolean isProductAvailable(long productId, int requestedQuantity) {
+        Product product = productManager.getProductById(productId);
+        return product.getQuantity() >= requestedQuantity;
+    }
+
+    private void updateStock(Map<Long, Integer> requestedQuantities) {
+        for (Map.Entry<Long, Integer> entry : requestedQuantities.entrySet()){
+            Product product = productManager.getProductById(entry.getKey());
+            product.decreaseQuantity(entry.getValue());
+        }
     }
 }
