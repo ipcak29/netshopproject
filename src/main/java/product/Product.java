@@ -46,18 +46,20 @@ public class Product {
         return availableConfigurations;
     }
 
-    public void addConfiguration(Configuration configuration){
-        if (productType.isConfigurationAllowed(configuration.type())){
-            availableConfigurations.add(configuration);
+    public void addConfiguration(Configuration... configurations) {
+        for (Configuration configuration : configurations) {
+            if (productType.isConfigurationAllowed(configuration.type())) {
+                availableConfigurations.add(configuration);
+            }
         }
     }
 
-    public void decreaseQuantity(int amount){
-        if (amount <= 0){
+    public void decreaseQuantity(int amount) {
+        if (amount <= 0) {
             throw new IllegalArgumentException("Liczba sztuk musi być większa od zera!");
         }
 
-        if (amount > quantity){
+        if (amount > quantity) {
             throw new InsufficientStockException("Niewystarczająca ilość w magazynie: " + name);
         }
 
