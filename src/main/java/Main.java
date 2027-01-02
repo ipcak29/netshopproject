@@ -47,6 +47,6 @@ public class Main {
         CommandInterface commandInterface = new CommandInterface(orderProcessor, productManager);
         commandInterface.start();
 
-        System.out.println("Liczba zapisanych zamówień: " + orderRepository.getAllOrder().size());
+        System.out.println("Liczba zapisanych zamówień: " + orderRepository.getAllOrders().size());
     }
 }

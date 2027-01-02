@@ -22,18 +22,21 @@ public class OrderProcessor {
     public void processOrder(Order order) {
         Map<Long, Integer> requestedQuantities = new HashMap<>();
 
-        for (CartItem item : order.getItems()) {
-            long productId = item.getProduct().getId();
-            int currentQuantity = requestedQuantities.getOrDefault(productId, 0);
-            requestedQuantities.put(productId, item.getQuantity() + currentQuantity);
+        synchronized (productManager) {
 
-            if (!isProductAvailable(productId, requestedQuantities.get(productId))) {
-               throw new InsufficientStockException("Niewystarczająca ilość produktu w magazynie: "
-                       + item.getProduct().getName());
+            for (CartItem item : order.getItems()) {
+                long productId = item.getProduct().getId();
+                int currentQuantity = requestedQuantities.getOrDefault(productId, 0);
+                requestedQuantities.put(productId, item.getQuantity() + currentQuantity);
+
+                if (!isProductAvailable(productId, requestedQuantities.get(productId))) {
+                    throw new InsufficientStockException("Niewystarczająca ilość produktu w magazynie: "
+                            + item.getProduct().getName());
+                }
             }
-        }
 
-        updateStock(requestedQuantities);
+            updateStock(requestedQuantities);
+        }
 
         orderRepository.saveOrder(order);
 
@@ -47,7 +50,7 @@ public class OrderProcessor {
     }
 
     private void updateStock(Map<Long, Integer> requestedQuantities) {
-        for (Map.Entry<Long, Integer> entry : requestedQuantities.entrySet()){
+        for (Map.Entry<Long, Integer> entry : requestedQuantities.entrySet()) {
             Product product = productManager.getProductById(entry.getKey());
             product.decreaseQuantity(entry.getValue());
         }
