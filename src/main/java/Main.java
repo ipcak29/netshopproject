@@ -23,10 +23,10 @@ public class Main {
         Configuration battery = new Configuration("5000mah", new BigDecimal("200"), ConfigurationType.BATTERY);
         Configuration phoneCase = new Configuration("Etui", new BigDecimal("50"), ConfigurationType.ACCESSORY);
 
-        smartphone.addConfiguration(blackColor);
-        smartphone.addConfiguration(blueColor);
-        smartphone.addConfiguration(battery);
-        smartphone.addConfiguration(phoneCase);
+        smartphone.addConfiguration(blackColor, blueColor, battery, phoneCase);
+//        smartphone.addConfiguration(blueColor);
+//        smartphone.addConfiguration(battery);
+//        smartphone.addConfiguration(phoneCase);
 
         //Myszka
         Product mouse = new Product(3, "Myszka", new BigDecimal("150"), 20, ProductType.ELECTRONICS);
@@ -47,6 +47,6 @@ public class Main {
         CommandInterface commandInterface = new CommandInterface(orderProcessor, productManager);
         commandInterface.start();
 
-        System.out.println("Liczba zapisanych zamówień: " + orderRepository.getAllOrder().size());
+        System.out.println("Liczba zapisanych zamówień: " + orderRepository.getAllOrders().size());
     }
 }

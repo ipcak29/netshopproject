@@ -47,6 +47,9 @@ public class CommandInterface {
             } catch (InputMismatchException e) {
                 System.out.println("Podaj poprawną liczbę!");
                 scanner.nextLine();
+            } catch (ProductNotFoundException | InsufficientStockException | EmptyCartException |
+                     IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
     }
@@ -79,24 +82,21 @@ public class CommandInterface {
         System.out.println("Podaj id produktu");
         long productId = scanner.nextLong();
 
-        try {
-            return productManager.getProductById(productId);
-
-        } catch (ProductNotFoundException e) {
-            System.out.println(e.getMessage());
-            return null;
-        }
+        return productManager.getProductById(productId);
     }
 
-    private Integer chooseQuantity(Product product) {
+    private int chooseQuantity(Product product) {
         System.out.println("Podaj ilość sztuk");
         int quantity = scanner.nextInt();
 
         int quantityInCart = cart.getProductQuantity(product.getId());
 
-        if (quantity <= 0 || quantity + quantityInCart > product.getQuantity()) {
-            System.out.println("Błędna ilość lub niewystarczający stan magazynowy");
-            return null;
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Liczba sztuk musi być większa od zera!");
+        }
+
+        if (quantity + quantityInCart > product.getQuantity()) {
+            throw new InsufficientStockException("Niewystarczający stan magazynowy");
         }
         return quantity;
     }
@@ -105,10 +105,8 @@ public class CommandInterface {
         displayProducts();
 
         Product product = chooseProduct();
-        if (product == null) return;
 
-        Integer quantity = chooseQuantity(product);
-        if (quantity == null) return;
+        int quantity = chooseQuantity(product);
 
         CartItem cartItem = new CartItem(product, quantity);
         productConfigurator.configureProduct(cartItem);
@@ -134,17 +132,12 @@ public class CommandInterface {
 
     private void placeOrder() {
         if (cart.getItems().isEmpty()) {
-            System.out.println("Koszyk jest pusty!");
-            return;
+            throw new EmptyCartException("Koszyk nie może być pusty!");
         }
-        try {
-            Customer customer = readCustomerData();
-            Order order = cart.placeOrder(customer);
-            orderProcessor.processOrder(order);
-            cart.clearCart();
 
-        } catch (InsufficientStockException | EmptyCartException| ProductNotFoundException e) {
-            System.out.println(e.getMessage());
-        }
+        Customer customer = readCustomerData();
+        Order order = cart.placeOrder(customer);
+        orderProcessor.processOrder(order);
+        cart.clearCart();
     }
 }

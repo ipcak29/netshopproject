@@ -6,11 +6,11 @@ import java.util.List;
 public class OrderRepository {
     private final List<Order> orders = new ArrayList<>();
 
-    public List<Order> getAllOrder(){
+    public synchronized List<Order> getAllOrders(){
         return List.copyOf(orders);
     }
 
-    public void saveOrder(Order order){
+    public synchronized void saveOrder(Order order){
         orders.add(order);
     }
 }
