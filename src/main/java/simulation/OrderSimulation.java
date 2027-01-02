@@ -34,7 +34,7 @@ public class OrderSimulation {
         Cart cart2 = new Cart();
 
         CartItem cartItem1 = new CartItem(computer, 7);
-        CartItem cartItem2 = new CartItem(computer, 6);
+        CartItem cartItem2 = new CartItem(computer, 3);
 
         cart1.addItem(cartItem1);
         cart2.addItem(cartItem2);
